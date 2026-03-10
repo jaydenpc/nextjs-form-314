@@ -1,7 +1,8 @@
 import * as Yup from 'yup';
 
-import { Hobby, Level, Major } from '@prisma/client';
+import {Instructor, Hobby, Level, Major} from '@prisma/client';
 
+export const instructorKeys = Object.keys(Level).filter((key) => Number.isNaN(Number(key)));
 export const levelKeys = Object.keys(Level).filter((key) => Number.isNaN(Number(key)));
 export const hobbyKeys = Object.keys(Hobby).filter((key) => Number.isNaN(Number(key)));
 export const majorKeys = Object.keys(Major).filter((key) => Number.isNaN(Number(key)));
@@ -14,6 +15,7 @@ export interface ICreateStudentForm {
   bio: string | undefined | null;
   enrolled?: Date | undefined | null;
   hobbies?: (string | undefined | null)[] | undefined;
+  instructor: string;
   name: string;
   email: string;
   level: string;
@@ -30,6 +32,7 @@ export const CreateStudentSchema = Yup.object().shape({
   enrolled: Yup.date().required(),
   hobbies: Yup.array().of(Yup.string()),
   major: Yup.string().oneOf(majorKeys),
+  instructor: Yup.string().oneOf(instructorKeys),
 });
 
 export const EditStudentSchema = Yup.object().shape({
@@ -41,4 +44,6 @@ export const EditStudentSchema = Yup.object().shape({
   enrolled: Yup.date().required(),
   hobbies: Yup.array().of(Yup.string()),
   major: Yup.string().oneOf(majorKeys),
+  instructor: Yup.string().oneOf(instructorKeys),
+
 });

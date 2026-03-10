@@ -1,3 +1,5 @@
+/* eslint-disable react/jsx-indent-props */
+
 'use client';
 
 import { useState } from 'react';
@@ -12,6 +14,7 @@ import {
   hobbyKeys,
   levelKeys,
   majorKeys,
+  instructorKeys,
   gpaValues,
   ICreateStudentForm,
 } from '@/lib/validationSchemas';
@@ -37,6 +40,7 @@ const CreateStudentForm = () => {
     major?: string | undefined;
     name: string;
     hobbies?: (string | undefined)[] | undefined;
+    instructor?: string;
     enrolled?: Date | undefined;
   }) => {
     const result = await upsertStudent(data as ICreateStudentForm);
@@ -85,6 +89,30 @@ const CreateStudentForm = () => {
                   <div className="invalid-feedback">{errors.email?.message}</div>
                 </Form.Group>
               </Col>
+              <Col />
+              <Form.Group controlId="formInstructor">
+                <Form.Label>
+                  Instructor
+                  <Form.Text style={{ color: 'red' }}>*</Form.Text>
+                </Form.Label>
+                <Form.Control
+                  type="text"
+                    placeholder="Your name"
+                    {...register('name')}
+                    className={`form-control ${errors.instructor ? 'is-invalid' : ''}`}
+                />
+                <Form.Select {...register('level')} className={`form-control ${errors.level ? 'is-invalid' : ''}`}>
+                  {instructorKeys.map((instructor) => (
+                    <option key={instructor} value={instructor}>
+                      {instructor}
+                    </option>
+                  ))}
+                </Form.Select>
+
+                <div className="invalid-feedback">{errors.instructor?.message}</div>
+                <Form.Text muted>Who is your instructor?</Form.Text>
+
+              </Form.Group>
             </Row>
             <Row className={formPadding}>
               <Form.Group controlId="formBio">
